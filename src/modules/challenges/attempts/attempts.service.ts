@@ -15,7 +15,7 @@ export class AttemptsService {
         const lesson = await this.repo.findLesson(dto.lessonId);
         if (!lesson) throw new NotFoundException('Lesson not found.');
         if (lesson.status !== LessonStatus.PUBLISHED) throw new BadRequestException('This lesson is not available.');
-        if (!lesson.questions.length) throw new BadRequestException('This lesson has no questions.');
+        if (!lesson.questions.length || lesson.questions.length === 0) throw new BadRequestException('This lesson has no questions.');
         //
         const existing = await this.repo.findByStudentAndLesson(studentCode, dto.lessonId);
         if (existing) throw new BadRequestException('You have already attempted this lesson.');

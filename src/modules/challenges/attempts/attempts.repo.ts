@@ -100,7 +100,7 @@ export class AttemptsRepo {
     create(data: Prisma.QuizAttemptCreateInput) {
         return this.prisma.quizAttempt.create({
             data,
-            include: ATTEMPT_INCLUDE,
+            select: ATTEMPT_LIST_SELECT,
         })
     }
 
@@ -108,7 +108,7 @@ export class AttemptsRepo {
         return this.prisma.quizAttempt.update({
             where,
             data,
-            include: ATTEMPT_INCLUDE,
+            select: ATTEMPT_LIST_SELECT,
         })
     }
 

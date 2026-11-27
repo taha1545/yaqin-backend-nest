@@ -59,11 +59,14 @@ export class LessonsService {
     }
 
     async create(dto: CreateLessonDto, caller: Caller) {
-        const memberId = caller.id;
+        const member = await this.repo.findMember(caller.id);
+        if (!member) {
+            throw new NotFoundException('Member profile not found');
+        }
         //
         return this.repo.create({
             unit: { connect: { id: dto.unitId } },
-            member: { connect: { id: memberId } },
+            member: { connect: { id: member.id } },
             title: dto.title,
             description: dto.description,
             content: dto.content,

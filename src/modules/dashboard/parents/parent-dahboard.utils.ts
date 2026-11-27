@@ -83,7 +83,7 @@ export function getSemesterStats(curriculum: Curriculum['modules'], studentProgr
 
 export function getRecentProgress(studentProgress: ProgressRecord[]) {
     return studentProgress
-        .slice(0, 10)
+        .slice(0, 3)
         .map(item => ({
             lesson: {
                 id: item.lesson.id,

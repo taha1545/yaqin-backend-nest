@@ -48,6 +48,7 @@ export function buildRankingWhere(query: ListStudentsQueryDto): Prisma.StudentWh
     const where: Prisma.StudentWhereInput = {}
     //
     if (query.gradeCode) where.gradeCode = query.gradeCode
+    if (query.parentId) where.parentId = query.parentId
     if (query.wilaya) where.wilaya = query.wilaya
     if (query.semester !== undefined) {
         where.semester = query.semester

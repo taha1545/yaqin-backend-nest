@@ -18,8 +18,8 @@ async function bootstrap() {
 
   app.enableShutdownHooks();
 
-  app.use(express.json({ limit: '2mb' }))
-  app.use(express.urlencoded({ extended: true, limit: '2mb' }))
+  app.use(express.json({ limit: '4mb' }))
+  app.use(express.urlencoded({ extended: true, limit: '4mb' }))
 
   const configService = app.get(ConfigService<AppConfig, true>);
 

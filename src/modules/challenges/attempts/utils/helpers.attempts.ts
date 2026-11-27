@@ -5,21 +5,32 @@ export const ATTEMPT_LIST_SELECT = {
     studentCode: true,
     lessonId: true,
     status: true,
-    completedAt: true,
     createdAt: true,
     updatedAt: true,
     lesson: {
         select: {
             id: true,
             title: true,
-            order: true,
-            unit: {
+            questions: {
+                orderBy: {
+                    order: 'asc',
+                },
                 select: {
                     id: true,
-                    title: true,
-                    gradeCode: true,
-                    moduleCode: true,
-                    semester: true,
+                    type: true,
+                    question: true,
+                    explanation: true,
+                    order: true,
+                    options: {
+                        orderBy: {
+                            order: 'asc',
+                        },
+                        select: {
+                            id: true,
+                            text: true,
+                            order: true,
+                        },
+                    },
                 },
             },
         },

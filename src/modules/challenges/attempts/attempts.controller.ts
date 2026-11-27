@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Param, Post, Query, UseGuards } from '@nestjs/common'
 import { CurrentStudent, Public } from '@/common/decorators'
 import type { StudentSelf as StudentCaller } from '@/common/interfaces'
-import type { ListAttemptsQueryDto, StartAttemptDto, SubmitAttemptDto, } from './dto'
+import { ListAttemptsQueryDto, StartAttemptDto, SubmitAttemptDto, } from './dto'
 import { StudentAuthGuard } from '@/common/guards/student-auth.guard';
 import { AttemptsService } from './attempts.service'
 

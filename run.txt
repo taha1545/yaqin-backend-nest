@@ -1,0 +1,10 @@
+npm install
+
+npx run prisma:generate
+npx prisma migrate deploy
+
+npx run db:seed
+
+npm run build
+
+npm run start:prod

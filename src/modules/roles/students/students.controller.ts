@@ -14,7 +14,6 @@ export class StudentsController {
   constructor(private readonly service: StudentsService) { }
 
   @Get()
-  @Roles(UserRole.ADMIN)
   findAll(@Query() query: ListStudentsQueryDto) {
     return this.service.findAll(query);
   }

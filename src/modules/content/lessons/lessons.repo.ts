@@ -9,6 +9,14 @@ export class LessonsRepo {
     constructor(private readonly prisma: PrismaService) { }
 
 
+    findMember(userId: string) {
+        return this.prisma.member.findUnique({
+            where: {
+                userId,
+            },
+        });
+    }
+
     findMany(args: Omit<Prisma.LessonFindManyArgs, 'select' | 'include'>) {
         return this.prisma.lesson.findMany({
             ...args,

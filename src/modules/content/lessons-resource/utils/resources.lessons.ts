@@ -8,7 +8,7 @@ export const LESSON_RESOURCE_VALIDATION: StorageValidationRules = {
         'documents',
         'video',
     ],
-    maxSizeBytes: 25 * 1024 * 1024,
+    maxSizeBytes: 10 * 1024 * 1024,
 }
 
 export function getResourceMimeType(file: Express.Multer.File): string {
