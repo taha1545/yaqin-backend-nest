@@ -5,6 +5,7 @@ import { OtpService } from '@/modules/otp'
 import type { ForgotPasswordDto, LoginDto, RegisterParentDto, RegisterTeacherDto, ResetPasswordDto, } from './dto'
 import { PasswordService, AuthCookieService, AuthTokenService, GoogleProfile } from './utils'
 import { AuthRepo } from './auth.repo'
+import { GoogleTokenService } from './utils/google-token.service';
 
 
 @Injectable()
@@ -15,7 +16,8 @@ export class AuthService {
     private readonly password: PasswordService,
     private readonly tokens: AuthTokenService,
     private readonly cookies: AuthCookieService,
-    private readonly otp: OtpService
+    private readonly otp: OtpService,
+    private readonly googleToken: GoogleTokenService,
   ) { }
 
   // Registration
@@ -132,7 +134,7 @@ export class AuthService {
   // Google OAuth
 
   async handleGoogleLogin(profile: GoogleProfile,) {
-    // existing user with this email
+    //
     const existing = await this.repo.findByEmail(profile.email);
     if (existing) {
       if (!existing.googleId) {
@@ -148,6 +150,26 @@ export class AuthService {
       googleId: profile.googleId,
     })
     return this.buildAuthResult(user)
+  }
+
+
+  async googleMobileLogin(idToken: string) {
+    //
+    const profile = await this.googleToken.verify(idToken);
+    const existing = await this.repo.findByGoogleId(profile.googleId);
+    //
+    if (existing) return this.buildAuthResult(existing);
+    // Prevent automatic linking by email.
+    const emailUser = await this.repo.findByEmail(profile.email);
+    if (emailUser) throw new BadRequestException('An account with this email already exists.');
+    // Create new parent account.
+    const user = await this.repo.createGoogleParent({
+      email: profile.email,
+      name: profile.name,
+      googleId: profile.googleId,
+    });
+    //
+    return this.buildAuthResult(user);
   }
 
 

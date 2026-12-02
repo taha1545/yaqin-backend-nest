@@ -1,5 +1,7 @@
+// content should be changed to json
 model Lesson {
-  id       String @id @default(uuid()) @db.Uuid
+  id String @id @default(uuid()) @db.Uuid
+
   unitId   String @db.Uuid
   memberId String @db.Uuid
 
@@ -35,9 +37,9 @@ model LessonResource {
   id       String @id @default(uuid()) @db.Uuid
   lessonId String @db.Uuid
 
-  type           ResourceType @default(DOCUMENT)
-  key            String
- 
+  type ResourceType @default(DOCUMENT)
+  key  String
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

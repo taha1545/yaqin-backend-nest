@@ -1,7 +1,7 @@
 {
   "name": "yaqin-backend",
   "version": "0.0.1",
-  "description": "",
+  "description": "Yaqin Backend",
   "author": "",
   "private": true,
   "license": "UNLICENSED",
@@ -49,6 +49,7 @@
     "cookie-parser": "^1.4.7",
     "dayjs": "^1.11.23",
     "file-type": "^16.5.4",
+    "google-auth-library": "^11.3.4",
     "helmet": "^8.3.0",
     "ioredis": "^6.0.0",
     "morgan": "^1.11.0",

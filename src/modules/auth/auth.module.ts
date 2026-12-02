@@ -9,6 +9,8 @@ import { AuthService } from './auth.service'
 import { PasswordService, AuthCookieService, AuthTokenService } from './utils'
 import { GoogleStrategy } from './strategies'
 
+import { GoogleTokenService } from './utils/google-token.service';
+
 @Module({
   imports: [
     PassportModule.register({ session: false }),
@@ -22,6 +24,7 @@ import { GoogleStrategy } from './strategies'
     AuthTokenService,
     AuthCookieService,
     GoogleStrategy,
+    GoogleTokenService,
   ],
   exports: [
     AuthService,

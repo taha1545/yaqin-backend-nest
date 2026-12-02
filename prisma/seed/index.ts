@@ -2,7 +2,7 @@ import { prisma } from './client';
 import { seedAdmin } from './admin.seed';
 import { seedModules } from './modules.seed';
 import { seedSchoolGrades } from './school-grades.seed';
-import { seedTestData } from './test-data.seed';
+import { seedTestData } from './test-data';
 
 async function main() {
   // run all seeds
@@ -10,7 +10,7 @@ async function main() {
   await seedModules(prisma);
   await seedSchoolGrades(prisma);
 
-  //test
+  //test data
   await seedTestData(prisma);
 }
 

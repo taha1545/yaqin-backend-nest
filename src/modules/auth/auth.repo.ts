@@ -121,6 +121,17 @@ export class AuthRepo {
     })
   }
 
+  async findByGoogleId(googleId: string) {
+    return this.prisma.user.findUnique({
+      where: { googleId },
+      include: {
+        parent: true,
+        teacher: true,
+        member: true,
+      },
+    });
+  }
+
 
   async attachGoogleId(userId: string, googleId: string,) {
     return this.prisma.user.update({

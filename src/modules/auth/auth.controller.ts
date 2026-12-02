@@ -6,6 +6,7 @@ import { AuthGuard } from '@nestjs/passport'
 import { CurrentUser, Public } from '@/common/decorators'
 import { AuthService } from './auth.service'
 import { ForgotPasswordDto, LoginDto, RegisterParentDto, RegisterTeacherDto, ResetPasswordDto } from './dto'
+import { GoogleLoginDto, RefreshTokenDto } from './dto';
 
 @Controller('auth')
 export class AuthController {
@@ -94,5 +95,22 @@ export class AuthController {
     const result = await this.authService.handleGoogleLogin(profile)
     this.authService.setRefreshCookie(res, result.refreshToken)
     return { user: result.user, accessToken: result.accessToken }
+  }
+
+  // Mobile Google OAuth
+  @Public()
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @Post('google/mobile')
+  @HttpCode(HttpStatus.OK)
+  async googleMobile(@Body() dto: GoogleLoginDto) {
+    return this.authService.googleMobileLogin(dto.idToken);
+  }
+
+  // Mobile refresh
+  @Public()
+  @Post('refresh/mobile')
+  @HttpCode(HttpStatus.OK)
+  async refreshMobile(@Body() dto: RefreshTokenDto) {
+    return this.authService.refresh(dto.refreshToken);
   }
 }

@@ -3,10 +3,10 @@ enum UserRole {
   PARENT
   TEACHER
   MEMBER
+  // students
 }
 
 enum OtpType {
-  EMAIL_VERIFICATION
   PASSWORD_RESET
 }
 
@@ -38,6 +38,7 @@ enum QuestionType {
   SINGLE_CHOICE
   TRUE_FALSE
   SHORT_ANSWER
+  // should be more later
 }
 
 enum QuizAttemptStatus {
