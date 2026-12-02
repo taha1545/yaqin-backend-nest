@@ -17,7 +17,6 @@ export function getOtpExpiry(): Date {
 }
 
 const otpActions: Record<OtpType, string> = {
-  EMAIL_VERIFICATION: 'تأكيد البريد الإلكتروني',
   PASSWORD_RESET: 'إعادة تعيين كلمة المرور',
 };
 
